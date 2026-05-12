@@ -1,16 +1,30 @@
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'https://volstream-c2ao.vercel.app',
+  baseURL: "https://volstream-c2ao.vercel.app",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
-export const getLiveDashboard = () => api.get('/live');
-export const getAnalyticsHistory = (period) => api.get(`/analytics/history?period=${period}`);
-export const getDevices = () => api.get('/devices');
-export const toggleDevice = (id) => api.patch(`/devices/${id}`);
-export const getBillingSummary = () => api.get('/billing/summary');
+// LIVE DASHBOARD
+export const getLiveDashboard = () =>
+  api.get("/api/v1/dashboard/live");
+
+// ANALYTICS HISTORY
+export const getAnalyticsHistory = (period) =>
+  api.get(`/api/v1/analytics/history?period=${period}`);
+
+// DEVICES
+export const getDevices = () =>
+  api.get("/api/v1/devices");
+
+// TOGGLE DEVICE
+export const toggleDevice = (id) =>
+  api.patch(`/api/v1/devices/${id}`);
+
+// BILLING
+export const getBillingSummary = () =>
+  api.get("/api/v1/billing/summary");
 
 export default api;
