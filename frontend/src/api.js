@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://volstream-z8wu.vercel.app',
+  baseURL: 'https://volstream-c2ao.vercel.app',
   headers: {
     'Content-Type': 'application/json',
   },
