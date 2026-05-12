@@ -7,7 +7,7 @@ const api = axios.create({
   },
 });
 
-export const getLiveDashboard = () => api.get('/dashboard/live');
+export const getLiveDashboard = () => api.get('/live');
 export const getAnalyticsHistory = (period) => api.get(`/analytics/history?period=${period}`);
 export const getDevices = () => api.get('/devices');
 export const toggleDevice = (id) => api.patch(`/devices/${id}`);
