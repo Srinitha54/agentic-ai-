@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from mangum import Mangum
 import routes
 
-app = FastAPI(title="VoltStream API", version="1.0.0")
+app = FastAPI(
+    title="VoltStream API",
+    version="1.0.0"
+)
 
-# Allow all origins for local development
+# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -13,8 +17,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include routes
 app.include_router(routes.router)
+
 
 @app.get("/")
 async def root():
-    return {"message": "VoltStream API is running. Check /docs for documentation."}
+    return {
+        "message": "VoltStream API is running on AWS Lambda"
+    }
+
+
+# Lambda handler
+handler = Mangum(app)
