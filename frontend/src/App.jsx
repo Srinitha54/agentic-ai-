@@ -7,12 +7,16 @@ import UsageHistory from './pages/UsageHistory';
 import SmartControl from './pages/SmartControl';
 import Invoices from './pages/Invoices';
 import NotFound from './pages/NotFound';
+import { Bot, FileQuestion } from "lucide-react";
+
+import FloatingAI from "./components/FloatingAI";
 
 const navItems = [
   { path: '/', label: 'Live Dashboard', icon: <LayoutDashboard size={20} /> },
   { path: '/analytics', label: 'Usage History', icon: <BarChart3 size={20} /> },
   { path: '/devices', label: 'Smart Control', icon: <Settings2 size={20} /> },
   { path: '/billing', label: 'Invoices', icon: <Receipt size={20} /> },
+
 ];
 
 function App() {
@@ -26,17 +30,16 @@ function App() {
             VoltStream
           </h1>
         </div>
-        
+
         <nav className="flex-1 px-4 py-6 space-y-2">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                  isActive 
-                    ? 'bg-blue-600/20 text-blue-400 font-medium' 
-                    : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
+                `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive
+                  ? 'bg-blue-600/20 text-blue-400 font-medium'
+                  : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
                 }`
               }
             >
@@ -45,7 +48,7 @@ function App() {
             </NavLink>
           ))}
         </nav>
-        
+
         <div className="p-4 border-t border-slate-700 m-4 rounded-xl bg-slate-800 shadow-inner">
           <div className="text-xs text-slate-400 text-center">
             Tachyon AIML Intern
@@ -64,9 +67,12 @@ function App() {
             <Route path="/devices" element={<SmartControl />} />
             <Route path="/billing" element={<Invoices />} />
             <Route path="*" element={<NotFound />} />
+
           </Routes>
         </div>
       </main>
+
+      <FloatingAI />
     </div>
   );
 }

@@ -2,3 +2,9 @@ fastapi
 uvicorn
 pydantic
 mangum
+boto3
+chromadb
+python-dotenv
+pypdf
+numpy
+strands-agents

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://volstream-c2ao.vercel.app",
+  baseURL: "http://localhost:8000",
   headers: {
     "Content-Type": "application/json",
   },
@@ -28,3 +28,17 @@ export const getBillingSummary = () =>
   api.get("/api/v1/billing/summary");
 
 export default api;
+export const chatWithAI = (message) =>
+  api.post("/api/v1/chat", {
+    message,
+  });
+
+export const askEnergyQuestion = (question) =>
+  api.post("/api/v1/qa", {
+    question,
+  });
+export const askDeviceAgent = (message) =>
+  api.post("/api/v1/agent", {
+    message,
+  });
+
